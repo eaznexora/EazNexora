@@ -4,6 +4,39 @@ import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import MetricsBar from "@/components/MetricsBar";
 import StandaloneFooter from "@/components/StandaloneFooter";
+import {
+  LiquidGlassCard,
+  LiquidGlassIconButton,
+} from "@/components/LiquidGlassCard";
+
+const FEATURE_CARDS = [
+  {
+    title: "Crafting New Experiences",
+    titleClassName:
+      "text-xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 mb-3",
+    description:
+      "We are building innovative solutions that solve real problems and drive growth.",
+  },
+  {
+    title: "Sharper Case Studies",
+    titleClassName: "text-xl font-semibold text-purple-600 mb-3",
+    description:
+      "Real results, real stories. Better showcases of the impact we create.",
+  },
+  {
+    title: "Creative Momentum",
+    titleClassName: "text-xl font-semibold text-purple-600 mb-3",
+    description:
+      "Thoughtfully improving every detail to create a better digital experience.",
+  },
+  {
+    title: "More Powerful Solutions",
+    titleClassName:
+      "text-xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 mb-3",
+    description:
+      "Advanced strategies and stronger systems to help brands scale effortlessly.",
+  },
+] as const;
 
 export default function Home() {
   const { scrollY } = useScroll();
@@ -88,67 +121,21 @@ export default function Home() {
 
         {/* Content Container for remaining sections */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-8 pb-8 mt-8 md:mt-12 flex flex-col gap-8 md:gap-12">
-          {/* Section 3: Glassmorphic Feature Cards */}
+          {/* Section 3: Apple Liquid Glass Feature Cards */}
           <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
-            {/* Card 1 */}
-            <div className="relative flex flex-col justify-between bg-transparent border border-white/60 shadow-[0_4px_12px_rgba(0,0,0,0.08)] rounded-[3rem] p-6 transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
-              <div>
-                <h3 className="text-xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 mb-3">
-                  Crafting New Experiences
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  We are building innovative solutions that solve real problems and drive growth.
-                </p>
-              </div>
-              <button className="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full flex items-center justify-center shadow-[0_12px_24px_-6px_rgba(0,0,0,0.15)] ml-auto mt-4 text-black hover:scale-105 transition-transform">
-                <ArrowUpRight className="w-6 h-6 md:w-7 md:h-7" />
-              </button>
-            </div>
-
-            {/* Card 2 */}
-            <div className="relative flex flex-col justify-between bg-transparent border border-white/60 shadow-[0_4px_12px_rgba(0,0,0,0.08)] rounded-[3rem] p-6 transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
-              <div>
-                <h3 className="text-xl font-semibold text-purple-600 mb-3">
-                  Sharper Case Studies
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  Real results, real stories. Better showcases of the impact we create.
-                </p>
-              </div>
-              <button className="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full flex items-center justify-center shadow-[0_12px_24px_-6px_rgba(0,0,0,0.15)] ml-auto mt-4 text-black hover:scale-105 transition-transform">
-                <ArrowUpRight className="w-6 h-6 md:w-7 md:h-7" />
-              </button>
-            </div>
-
-            {/* Card 3 */}
-            <div className="relative flex flex-col justify-between bg-transparent border border-white/60 shadow-[0_4px_12px_rgba(0,0,0,0.08)] rounded-[3rem] p-6 transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
-              <div>
-                <h3 className="text-xl font-semibold text-purple-600 mb-3">
-                  Creative Momentum
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  Thoughtfully improving every detail to create a better digital experience.
-                </p>
-              </div>
-              <button className="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full flex items-center justify-center shadow-[0_12px_24px_-6px_rgba(0,0,0,0.15)] ml-auto mt-4 text-black hover:scale-105 transition-transform">
-                <ArrowUpRight className="w-6 h-6 md:w-7 md:h-7" />
-              </button>
-            </div>
-
-            {/* Card 4 */}
-            <div className="relative flex flex-col justify-between bg-transparent border border-white/60 shadow-[0_4px_12px_rgba(0,0,0,0.08)] rounded-[3rem] p-6 transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
-              <div>
-                <h3 className="text-xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 mb-3">
-                  More Powerful Solutions
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  Advanced strategies and stronger systems to help brands scale effortlessly.
-                </p>
-              </div>
-              <button className="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full flex items-center justify-center shadow-[0_12px_24px_-6px_rgba(0,0,0,0.15)] ml-auto mt-4 text-black hover:scale-105 transition-transform">
-                <ArrowUpRight className="w-6 h-6 md:w-7 md:h-7" />
-              </button>
-            </div>
+            {FEATURE_CARDS.map((card) => (
+              <LiquidGlassCard key={card.title}>
+                <div>
+                  <h3 className={card.titleClassName}>{card.title}</h3>
+                  <p className="text-slate-800 text-sm leading-relaxed">
+                    {card.description}
+                  </p>
+                </div>
+                <LiquidGlassIconButton aria-label={card.title}>
+                  <ArrowUpRight className="w-6 h-6 md:w-7 md:h-7" />
+                </LiquidGlassIconButton>
+              </LiquidGlassCard>
+            ))}
           </section>
 
           {/* Section 4: WhatsApp Contact Banner */}
